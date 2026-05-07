@@ -1,0 +1,156 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  background-color: #1a1a2e;
+  color: #eee;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  -webkit-app-region: drag;
+  user-select: none;
+  overflow: hidden;
+}
+
+button {
+  -webkit-app-region: no-drag;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  padding: 32px 24px;
+  width: 100%;
+  max-width: 340px;
+}
+
+.session-label {
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: #888;
+  transition: color 0.3s ease;
+}
+
+.session-label.work { color: #e94560; }
+.session-label.shortBreak { color: #4ecdc4; }
+.session-label.longBreak { color: #45b7d1; }
+
+.timer-display {
+  position: relative;
+  width: 200px;
+  height: 200px;
+}
+
+.progress-ring {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.progress-ring-bg {
+  fill: none;
+  stroke: #2a2a4a;
+  stroke-width: 6;
+}
+
+.progress-ring-fill {
+  fill: none;
+  stroke: #e94560;
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-dasharray: 565.48;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 1s linear, stroke 0.3s ease;
+}
+
+.progress-ring-fill.shortBreak { stroke: #4ecdc4; }
+.progress-ring-fill.longBreak { stroke: #45b7d1; }
+
+.timer-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 48px;
+  font-weight: 300;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 2px;
+}
+
+.pomodoro-indicators {
+  display: flex;
+  gap: 12px;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: #2a2a4a;
+  transition: background-color 0.3s ease;
+}
+
+.dot.filled {
+  background-color: #e94560;
+}
+
+.controls {
+  display: flex;
+  gap: 12px;
+}
+
+.btn {
+  border: none;
+  border-radius: 8px;
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.1s ease, background-color 0.2s ease;
+  outline: none;
+}
+
+.btn:active { transform: scale(0.95); }
+
+.btn-start {
+  background-color: #e94560;
+  color: #fff;
+  min-width: 100px;
+}
+
+.btn-start:hover { background-color: #d63851; }
+
+.btn-start.running {
+  background-color: #2a2a4a;
+  color: #e94560;
+  border: 2px solid #e94560;
+}
+
+.btn-reset {
+  background-color: #2a2a4a;
+  color: #ccc;
+}
+
+.btn-reset:hover { background-color: #3a3a5a; }
+
+.btn-skip {
+  background-color: transparent;
+  color: #888;
+  border: 1px solid #3a3a5a;
+}
+
+.btn-skip:hover { border-color: #5a5a7a; color: #aaa; }
+
+.completed-count {
+  font-size: 12px;
+  color: #555;
+}

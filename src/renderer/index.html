@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; style-src 'self'; media-src 'self'; script-src 'self'">
+  <title>Pomodoro Timer</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="session-label" id="sessionLabel">工作</header>
+
+    <div class="timer-display">
+      <svg class="progress-ring" viewBox="0 0 200 200">
+        <circle class="progress-ring-bg" cx="100" cy="100" r="90"/>
+        <circle class="progress-ring-fill" id="progressRing" cx="100" cy="100" r="90"/>
+      </svg>
+      <div class="timer-text" id="timerText">25:00</div>
+    </div>
+
+    <div class="pomodoro-indicators" id="pomodoroIndicators">
+      <span class="dot"></span>
+      <span class="dot"></span>
+      <span class="dot"></span>
+      <span class="dot"></span>
+    </div>
+
+    <div class="controls">
+      <button class="btn btn-start" id="btnStartPause">开始</button>
+      <button class="btn btn-reset" id="btnReset">重置</button>
+      <button class="btn btn-skip" id="btnSkip">跳过</button>
+    </div>
+
+    <footer class="completed-count">
+      已完成：<span id="completedCount">0</span> 个番茄
+    </footer>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
